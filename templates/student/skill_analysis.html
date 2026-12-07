@@ -1,0 +1,107 @@
+
+{% extends "base.html" %}
+
+{% block title %}Skill Analysis | CampusPath{% endblock %}
+
+{% block content %}
+
+<div class="card shadow border-0">
+
+    <div class="card-body p-4">
+
+        <h2 class="text-primary fw-bold">
+            Skill Gap Analysis
+        </h2>
+
+        <p class="text-muted">
+            Understand your current skills and what you need to improve
+            for your target career.
+        </p>
+
+        {% if results %}
+
+            <div class="table-responsive mt-4">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Skill</th>
+                            <th>Current Level</th>
+                            <th>Required Level</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in results %}
+
+                            <tr>
+                                <td class="fw-semibold">
+                                    {{ item.skill }}
+                                </td>
+
+                                <td>
+                                    {{ item.current_level }}
+                                </td>
+
+                                <td>
+                                    {{ item.required_level }}
+                                </td>
+
+                                <td>
+                                    {% if item.status == 'Sufficient' %}
+                                        <span class="badge bg-success">
+                                            Sufficient
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">
+                                            Needs Improvement
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="mt-4">
+                <h5>What should you do next?</h5>
+
+                <p>
+                    Focus on the skills marked as
+                    <strong>Needs Improvement</strong>.
+                    Follow your personalized roadmap to improve them.
+                </p>
+
+                <a href="{{ url_for('student_roadmap') }}"
+                   class="btn btn-primary">
+                    View My Roadmap
+                </a>
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-info mt-4">
+                No skill analysis is available yet.
+                Complete your student profile and career goal first.
+            </div>
+
+            <a href="{{ url_for('student_profile') }}"
+               class="btn btn-primary">
+                Complete Profile
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

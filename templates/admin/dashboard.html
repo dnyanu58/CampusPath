@@ -1,0 +1,119 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | CampusPath{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="p-4 mb-4 rounded-4 shadow-sm"
+         style="background: linear-gradient(120deg, #e8f0ff, #f4eaff);">
+        <h2 class="fw-bold text-dark">Welcome, Admin!</h2>
+        <p class="text-muted mb-0">
+            Manage students, learning materials and online assessments
+            from your CampusPath administration panel.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted">Total Students</h6>
+                    <h2 class="fw-bold text-primary">{{ total_students }}</h2>
+                    <p class="text-muted mb-0">Registered students</p>
+                    <div class="fs-1 text-primary">👨‍🎓</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted">Total Study Notes</h6>
+                    <h2 class="fw-bold text-success">{{ total_notes }}</h2>
+                    <p class="text-muted mb-0">Available learning resources</p>
+                    <div class="fs-1 text-success">📚</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted">Total Tests</h6>
+                    <h2 class="fw-bold text-info">{{ total_tests }}</h2>
+                    <p class="text-muted mb-0">Created assessments</p>
+                    <div class="fs-1 text-info">📝</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="fw-bold mb-3">Management Modules</h4>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <span class="badge bg-primary mb-3">Students</span>
+                    <h5 class="fw-bold">Student Management</h5>
+                    <p class="text-muted">
+                        View registered students and manage their accounts.
+                    </p>
+                    <a href="{{ url_for('admin_students') }}"
+                       class="btn btn-primary">Manage Students</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <span class="badge bg-success mb-3">Learning</span>
+                    <h5 class="fw-bold">Notes Management</h5>
+                    <p class="text-muted">
+                        Add, update and manage study notes for students.
+                    </p>
+                    <a href="{{ url_for('manage_notes') }}"
+                       class="btn btn-primary">Manage Notes</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <span class="badge bg-info mb-3">Assessment</span>
+                    <h5 class="fw-bold">Test Management</h5>
+                    <p class="text-muted">
+                        Create tests and manage online assessments.
+                    </p>
+                    <a href="{{ url_for('manage_tests') }}"
+                       class="btn btn-primary">Manage Tests</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <span class="badge bg-warning text-dark mb-3">Questions</span>
+                    <h5 class="fw-bold">Questions Management</h5>
+                    <p class="text-muted">
+                        Add and manage questions for individual tests.
+                    </p>
+                    <a href="{{ url_for('manage_tests') }}"
+                       class="btn btn-primary">Select Test</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - CampusPath{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2>Welcome to CampusPath!</h2>
+        <p class="text-muted">
+            Your personal career guidance dashboard.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>👤 Student Profile</h5>
+                    <p>Complete your academic and skill information.</p>
+                    <a href="{{ url_for('student_profile') }}"
+                       class="btn btn-primary">View Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>🎯 Career Goal</h5>
+                    <p>Choose your future job role and career target.</p>
+                    <a href="{{ url_for('student_career_goal') }}"
+                       class="btn btn-primary">Set Career Goal</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>📊 Skill Analysis</h5>
+                    <p>Understand your current skills and skill gaps.</p>
+                    <a href="{{ url_for('student_skill_analysis') }}"
+                       class="btn btn-primary">Analyze Skills</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>🗺️ Career Roadmap</h5>
+                    <p>Follow your personalized learning roadmap.</p>
+                    <a href="{{ url_for('student_roadmap') }}"
+                       class="btn btn-primary">View Roadmap</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>📚 Study Notes</h5>
+                    <p>Access useful learning notes and resources.</p>
+                    <a href="{{ url_for('student_notes') }}"
+                       class="btn btn-primary">View Notes</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>📝 Online Tests</h5>
+                    <p>Practice tests to improve your knowledge.</p>
+                    <a href="{{ url_for('student_tests') }}"
+                       class="btn btn-primary">Take Tests</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>📈 My Progress</h5>
+                    <p>Track your completed roadmap tasks and test results.</p>
+                    <a href="{{ url_for('student_progress') }}"
+                       class="btn btn-primary">View Progress</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+```

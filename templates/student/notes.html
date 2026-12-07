@@ -1,0 +1,160 @@
+
+{% extends "base.html" %}
+
+{% block title %}Study Notes | CampusPath{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 mb-5">
+
+    <div class="card shadow border-0">
+        <div class="card-body p-4">
+
+            <!-- PAGE HEADING -->
+
+            <h2 class="text-primary fw-bold">
+                Study Notes
+            </h2>
+
+            <p class="text-muted">
+                Learning materials recommended according to your career goal and skill levels.
+            </p>
+
+            <hr>
+
+            <!-- RECOMMENDED NOTES SECTION -->
+
+            <h4 class="text-success fw-bold mt-4">
+                Recommended Notes For You
+            </h4>
+
+            <p class="text-muted">
+                These notes are selected based on your skill gaps.
+            </p>
+
+            {% if recommended_notes %}
+
+                <div class="row g-4 mt-2">
+
+                    {% for note in recommended_notes %}
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100 border-success shadow-sm">
+
+                                <div class="card-body">
+
+                                    <h5 class="card-title fw-bold">
+                                        {{ note.title }}
+                                    </h5>
+
+                                    <span class="badge bg-success mb-3">
+                                        {{ note.category or 'General' }}
+                                    </span>
+
+                                    <p class="card-text">
+                                        {{ note.content }}
+                                    </p>
+
+                                    <hr>
+
+                                    <small class="text-muted">
+                                        Added: {{ note.created_at }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-info mt-3">
+                    No specially recommended notes are available yet.
+                    You can explore all available notes below.
+                </div>
+
+            {% endif %}
+
+            <hr class="my-4">
+
+            <!-- ALL AVAILABLE NOTES SECTION -->
+
+            <h4 class="text-primary fw-bold">
+                All Available Notes
+            </h4>
+
+            <p class="text-muted">
+                Explore other study materials to improve your knowledge.
+            </p>
+
+            {% if notes %}
+
+                <div class="row g-4 mt-2">
+
+                    {% for note in notes %}
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100 shadow-sm">
+
+                                <div class="card-body">
+
+                                    <h5 class="card-title fw-bold">
+                                        {{ note.title }}
+                                    </h5>
+
+                                    <span class="badge bg-primary mb-3">
+                                        {{ note.category or 'General' }}
+                                    </span>
+
+                                    <p class="card-text">
+                                        {{ note.content }}
+                                    </p>
+
+                                    <hr>
+
+                                    <small class="text-muted">
+                                        Added: {{ note.created_at }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-secondary mt-3">
+                    No additional notes are available.
+                </div>
+
+            {% endif %}
+
+            <!-- BACK TO DASHBOARD -->
+
+            <div class="mt-4">
+
+                <a href="{{ url_for('student_dashboard') }}"
+                   class="btn btn-outline-primary">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,5 +1,9 @@
 
+from database import create_database, save_student
 from roadmap import show_roadmap
+
+# Create database
+create_database()
 
 print("================================")
 print("       WELCOME TO CAMPUSPATH")
@@ -82,20 +86,34 @@ print("Student Name:", name)
 print("Total Score:", total_score, "/ 100")
 
 if total_score >= 80:
-    print("Status: Excellent Preparation")
+    status = "Excellent Preparation"
 
 elif total_score >= 60:
-    print("Status: Good Preparation")
+    status = "Good Preparation"
 
 elif total_score >= 40:
-    print("Status: Average Preparation")
+    status = "Average Preparation"
 
 else:
-    print("Status: Needs Improvement")
+    status = "Needs Improvement"
 
+print("Status:", status)
 print("======================================")
 
-# 6. Personalized Learning Roadmap
+# 6. Save Student Details in Database
+save_student(
+    name,
+    course,
+    passing_year,
+    target_role,
+    python_level,
+    total_score,
+    status
+)
+
+print("\nStudent details saved successfully!")
+
+# 7. Personalized Learning Roadmap
 show_roadmap(target_role)
 
 print("\nThank you for using CampusPath!")

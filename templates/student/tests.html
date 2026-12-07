@@ -1,0 +1,214 @@
+
+{% extends "base.html" %}
+
+{% block title %}Online Tests | CampusPath{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 mb-5">
+
+    <!-- PAGE HEADER -->
+
+    <div class="mb-4">
+        <h2 class="text-primary fw-bold">Online Tests</h2>
+
+        <p class="text-muted">
+            Improve your knowledge and evaluate your skills through practice tests.
+        </p>
+    </div>
+
+    <!-- RECOMMENDED TESTS -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0 fw-bold">
+                Recommended Tests For You
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <p class="text-muted">
+                These tests are recommended according to your skills and career goal.
+            </p>
+
+            {% if recommended_tests %}
+
+                <div class="row g-4">
+
+                    {% for test in recommended_tests %}
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100 border-primary shadow-sm">
+
+                                <div class="card-body">
+
+                                    <h5 class="fw-bold">
+                                        {{ test.title }}
+                                    </h5>
+
+                                    <p class="text-muted">
+                                        {{ test.description }}
+                                    </p>
+
+                                    <hr>
+
+                                    <p>
+                                        <strong>Category:</strong>
+                                        {{ test.category }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Difficulty:</strong>
+
+                                        {% if test.difficulty == 'Beginner' %}
+                                            <span class="badge bg-success">
+                                                Beginner
+                                            </span>
+                                        {% elif test.difficulty == 'Intermediate' %}
+                                            <span class="badge bg-warning text-dark">
+                                                Intermediate
+                                            </span>
+                                        {% elif test.difficulty == 'Advanced' %}
+                                            <span class="badge bg-danger">
+                                                Advanced
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">
+                                                {{ test.difficulty }}
+                                            </span>
+                                        {% endif %}
+
+                                    </p>
+
+                                    <a href="{{ url_for('take_test', test_id=test.test_id) }}"
+                                       class="btn btn-primary w-100 mt-2">
+                                        Start Test
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-info mb-0">
+                    No recommended tests are available right now.
+                    Complete your skill analysis to receive recommendations.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- ALL AVAILABLE TESTS -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-light py-3">
+            <h5 class="mb-0 fw-bold text-primary">
+                All Available Tests
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            {% if tests %}
+
+                <div class="row g-4">
+
+                    {% for test in tests %}
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card h-100 shadow-sm">
+
+                                <div class="card-body">
+
+                                    <h5 class="fw-bold">
+                                        {{ test.title }}
+                                    </h5>
+
+                                    <p class="text-muted">
+                                        {{ test.description }}
+                                    </p>
+
+                                    <hr>
+
+                                    <p>
+                                        <strong>Category:</strong>
+                                        {{ test.category }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Difficulty:</strong>
+
+                                        {% if test.difficulty == 'Beginner' %}
+                                            <span class="badge bg-success">
+                                                Beginner
+                                            </span>
+                                        {% elif test.difficulty == 'Intermediate' %}
+                                            <span class="badge bg-warning text-dark">
+                                                Intermediate
+                                            </span>
+                                        {% elif test.difficulty == 'Advanced' %}
+                                            <span class="badge bg-danger">
+                                                Advanced
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">
+                                                {{ test.difficulty }}
+                                            </span>
+                                        {% endif %}
+
+                                    </p>
+
+                                    <a href="{{ url_for('take_test', test_id=test.test_id) }}"
+                                       class="btn btn-outline-primary w-100 mt-2">
+                                        Take Test
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-secondary mb-0">
+                    No tests are available at the moment.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- BACK TO DASHBOARD -->
+
+    <div class="mt-4">
+        <a href="{{ url_for('student_dashboard') }}"
+           class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

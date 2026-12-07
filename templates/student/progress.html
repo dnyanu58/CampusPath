@@ -1,0 +1,342 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Progress | CampusPath{% endblock %}
+
+{% block content %}
+
+<h2 class="text-primary fw-bold mb-4">
+    My Learning Progress
+</h2>
+
+<!-- Progress Summary Cards -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Total Roadmap Tasks</h6>
+                <h2 class="fw-bold text-primary">
+                    {{ total_tasks }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Completed Tasks</h6>
+                <h2 class="fw-bold text-success">
+                    {{ completed_tasks }}
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Completion Percentage</h6>
+                <h2 class="fw-bold text-info">
+                    {{ completion_percentage }}%
+                </h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+    <div class="card shadow-sm border-0 h-100">
+        <div class="card-body text-center">
+            <h6 class="text-muted">Average Test Score</h6>
+
+            <h2 class="fw-bold text-success">
+                {{ average_score }}%
+            </h2>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<!-- Roadmap Progress Bar -->
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body p-4">
+
+        <h5>Roadmap Completion</h5>
+
+        <div class="progress mt-3" style="height: 20px;">
+
+            <div class="progress-bar bg-success"
+                 role="progressbar"
+                 data-progress="{{ completion_percentage }}"
+                 aria-valuenow="{{ completion_percentage }}"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
+
+                {{ completion_percentage }}%
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Performance-Based Recommendations -->
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body p-4">
+
+        <h4 class="text-primary mb-3">
+            Performance Analysis
+        </h4>
+
+        {% if attempts %}
+
+            {% if average_score >= 80 %}
+
+                <div class="alert alert-success">
+                    Excellent performance! Keep practising and try
+                    more advanced-level tests.
+                </div>
+
+            {% elif average_score >= 50 %}
+
+                <div class="alert alert-info">
+                    Good progress! Continue practising to improve
+                    your test scores.
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-warning">
+                    You need more practice. Start with beginner-level
+                    tests and strengthen your basics.
+                </div>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="alert alert-info">
+                Attempt a test to receive your performance analysis.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- Category-wise Performance Chart -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-4">
+
+        <h4 class="text-primary mb-3">
+            Performance Chart
+        </h4>
+
+        {% if category_performance %}
+
+            <div style="max-width: 700px; margin: auto;">
+                <canvas id="categoryPerformanceChart"></canvas>
+            </div>
+
+        {% else %}
+
+            <p class="text-muted">
+                Attempt tests to view your performance chart.
+            </p>
+
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- Category-wise Performance -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-4">
+
+        <h4 class="text-primary mb-3">
+            Category-wise Performance
+        </h4>
+
+        {% if category_performance %}
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Category</th>
+                            <th>Average Score</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in category_performance %}
+                            <tr>
+                                <td>{{ item.category }}</td>
+
+                                <td>{{ item.percentage }}%</td>
+
+                                <td>
+                                    {% if item.percentage >= 80 %}
+                                        <span class="badge bg-success">
+                                            Excellent
+                                        </span>
+                                    {% elif item.percentage >= 50 %}
+                                        <span class="badge bg-info">
+                                            Good
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">
+                                            Needs Practice
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <p class="text-muted">
+                Attempt tests to view category-wise performance.
+            </p>
+
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- Test Results -->
+<div class="card shadow-sm border-0">
+
+    <div class="card-body p-4">
+
+        <h4 class="text-primary mb-3">
+            Test Results
+        </h4>
+
+        {% if attempts %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Test</th>
+                            <th>Marks Obtained</th>
+                            <th>Total Marks</th>
+                            <th>Attempt Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for attempt in attempts %}
+
+                            <tr>
+                                <td>{{ attempt.title }}</td>
+
+                                <td>
+                                    {{ attempt.obtained_marks }}
+                                </td>
+
+                                <td>
+                                    {{ attempt.total_marks }}
+                                </td>
+
+                                <td>
+                                    {{ attempt.attempted_at }}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-info">
+                You have not attempted any tests yet.
+            </div>
+
+        {% endif %}
+
+        <a href="{{ url_for('student_dashboard') }}"
+           class="btn btn-outline-primary mt-3">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% if category_performance %}
+<script>
+    const categoryLabels = JSON.parse('{{ category_performance | map(attribute="category") | list | tojson | safe }}');
+const categoryScores = JSON.parse('{{ category_performance | map(attribute="percentage") | list | tojson | safe }}');
+    const chartCanvas = document.getElementById('categoryPerformanceChart');
+
+    if (chartCanvas) {
+        new Chart(chartCanvas, {
+            type: 'bar',
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    label: 'Average Score (%)',
+                    data: categoryScores,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Score (%)'
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+{% endif %}
+<!-- Progress Bar Script -->
+<script>
+    document.querySelectorAll('[data-progress]').forEach(function(bar) {
+
+        let percentage = Number(bar.dataset.progress);
+
+        percentage = Math.max(0, Math.min(100, percentage));
+
+        bar.style.width = percentage + '%';
+
+    });
+</script>
+
+{% endblock %}

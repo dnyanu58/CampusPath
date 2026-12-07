@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Goal | CampusPath{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0">
+            <div class="card-body p-4">
+
+                <h2 class="text-primary fw-bold">
+                    Set Your Career Goal
+                </h2>
+
+                <p class="text-muted">
+                    Tell us about your future career plans.
+                </p>
+
+                <form method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Target Job Role</label>
+
+                        <select name="target_role"
+                                class="form-select"
+                                required>
+
+                            <option value="">Select your dream job</option>
+
+                            {% set roles = [
+                                'Python Developer',
+                                'Data Analyst',
+                                'Data Scientist',
+                                'Machine Learning Engineer',
+                                'Web Developer',
+                                'Software Developer',
+                                'Other'
+                            ] %}
+
+                            {% for role in roles %}
+                                <option value="{{ role }}"
+                                    {% if goal and goal.target_role == role %}selected{% endif %}>
+                                    {{ role }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Target Company</label>
+
+                        <input type="text"
+                               name="target_company"
+                               class="form-control"
+                               value="{{ goal.target_company if goal else '' }}"
+                               placeholder="Example: TCS, Infosys, Wipro">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Preferred Domain</label>
+
+                        <select name="preferred_domain"
+                                class="form-select">
+
+                            <option value="">Select preferred domain</option>
+
+                            {% set domains = [
+                                'Artificial Intelligence',
+                                'Machine Learning',
+                                'Data Science',
+                                'Web Development',
+                                'Software Development',
+                                'Cyber Security',
+                                'Cloud Computing',
+                                'Other'
+                            ] %}
+
+                            {% for domain in domains %}
+                                <option value="{{ domain }}"
+                                    {% if goal and goal.preferred_domain == domain %}selected{% endif %}>
+                                    {{ domain }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Describe Your Career Goal</label>
+
+                        <textarea name="goal_description"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Describe what you want to achieve in your career...">{{ goal.goal_description if goal else '' }}</textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100 mt-3">
+                        Save Career Goal
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

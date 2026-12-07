@@ -1,0 +1,163 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Notes | CampusPath{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+
+    <!-- Add Notes Form -->
+    <div class="col-lg-5">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body p-4">
+
+                <h3 class="text-primary fw-bold">
+                    Add Study Notes
+                </h3>
+
+                <p class="text-muted">
+                    Upload learning content for students.
+                </p>
+
+                <form method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Note Title</label>
+
+                        <input type="text"
+                               name="title"
+                               class="form-control"
+                               placeholder="Enter note title"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+
+                        <select name="category"
+                                class="form-select"
+                                required>
+
+                            <option value="">Select Category</option>
+                            <option value="Python">Python</option>
+                            <option value="Java">Java</option>
+                            <option value="SQL">SQL</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Machine Learning">Machine Learning</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Aptitude">Aptitude</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Note Content</label>
+
+                        <textarea name="content"
+                                  class="form-control"
+                                  rows="6"
+                                  placeholder="Enter study notes here..."
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Add Notes
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Existing Notes -->
+    <div class="col-lg-7">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body p-4">
+
+                <h3 class="text-primary fw-bold">
+                    Existing Notes
+                </h3>
+
+                {% if notes %}
+
+                    <div class="table-responsive mt-3">
+
+                        <table class="table table-bordered table-hover">
+
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for note in notes %}
+
+                                    <tr>
+                                        <td>{{ note.title }}</td>
+
+                                        <td>
+                                            <span class="badge bg-info text-dark">
+                                                {{ note.category }}
+                                            </span>
+                                        </td>
+
+                                        <td>
+
+                                            <form method="POST"
+                                                  action="{{ url_for('delete_note', note_id=note.note_id) }}"
+                                                  onsubmit="return confirm('Delete this note?');">
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="alert alert-info mt-3">
+                        No notes have been added yet.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<a href="{{ url_for('admin_dashboard') }}"
+   class="btn btn-outline-primary mt-4">
+    Back to Dashboard
+</a>
+
+{% endblock %}
